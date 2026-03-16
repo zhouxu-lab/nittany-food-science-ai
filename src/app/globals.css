@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --nittany-navy: #001E44;
+  --beaver-blue: #1E407C;
+  --pugh-blue: #96BEE6;
+  --pa-sky: #009CDE;
+  --white-out: #FFFFFF;
+  --limestone: #A2AAAD;
+  --slate: #314D64;
+  --creek: #3EA39E;
+  --bright-keystone: #FFC72C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  background-color: #F0F3F6;
+  color: var(--nittany-navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar for the chat area */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--pugh-blue);
+  border-radius: 3px;
+}
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--beaver-blue);
+}
+
+/* Markdown content styling */
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  font-weight: 700;
+  margin-top: 0.75em;
+  margin-bottom: 0.4em;
+  color: var(--nittany-navy);
+}
+.markdown-content h1 { font-size: 1.15rem; }
+.markdown-content h2 { font-size: 1.05rem; }
+.markdown-content h3 { font-size: 1rem; }
+.markdown-content p {
+  margin-bottom: 0.6em;
+  line-height: 1.65;
+}
+.markdown-content ul, .markdown-content ol {
+  padding-left: 1.4em;
+  margin-bottom: 0.6em;
+}
+.markdown-content li {
+  margin-bottom: 0.3em;
+  line-height: 1.55;
+}
+.markdown-content strong {
+  font-weight: 700;
+  color: var(--nittany-navy);
+}
+.markdown-content code {
+  background: rgba(150, 190, 230, 0.15);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88em;
+}
+.markdown-content a {
+  color: var(--beaver-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown-content a:hover {
+  color: var(--pa-sky);
+}
+
+/* Typing indicator animation */
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+.typing-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--beaver-blue);
+  animation: bounce 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Subtle grain texture overlay */
+.grain-overlay::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 50;
+}
+
+/* Message entrance animations */
+@keyframes messageSlideIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.message-enter {
+  animation: messageSlideIn 0.35s ease-out forwards;
+}
+
+/* Onboarding card hover */
+.onboard-card {
+  transition: all 0.2s ease;
+}
+.onboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 30, 68, 0.12);
+}
+
+/* Focus ring style */
+input:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--pa-sky);
+  outline-offset: 2px;
+}
+
+/* Penn State diagonal stripe accent */
+.psu-stripe {
+  background: linear-gradient(135deg, var(--nittany-navy) 0%, var(--beaver-blue) 50%, var(--pa-sky) 100%);
+}
